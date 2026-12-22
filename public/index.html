@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tg">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Дониш • Донишҷӯён</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      color: #19294a;
+      font: 15px system-ui;
+    }
+    main,
+    nav {
+      width: min(1110px, 93%);
+      margin: auto;
+    }
+    header {
+      background: #14284a;
+      color: white;
+    }
+    nav,
+    .bar,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      height: 72px;
+    }
+    nav b {
+      font-size: 23px;
+    }
+    nav span {
+      color: #b7caf1;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 36px);
+    }
+    p {
+      color: #62718a;
+    }
+    main > .bar {
+      margin: 40px 0 20px;
+    }
+    section,
+    dialog {
+      background: white;
+      border: 1px solid #dfe5ef;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px #17295508;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      padding: 11px;
+      border: 1px solid #dbe1ec;
+      border-radius: 9px;
+      background: white;
+      color: inherit;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #edf2ff;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .blue {
+      background: #345ce4;
+      color: white;
+      border: 0;
+      padding: 13px 20px;
+      font-weight: 600;
+    }
+    .blue:hover {
+      background: #2147c9;
+    }
+    aside,
+    footer {
+      padding: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    aside input {
+      flex: 1;
+      min-width: 190px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 18px 15px;
+      border-bottom: 1px solid #edf0f6;
+    }
+    th {
+      background: #f6f8fc;
+      color: #657491;
+      font-size: 13px;
+    }
+    td button {
+      font-size: 13px;
+      padding: 7px;
+      margin-right: 5px;
+    }
+    .red {
+      color: #bb3649;
+    }
+    i {
+      display: inline-grid;
+      place-items: center;
+      background: #e9edff;
+      color: #4054bd;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      margin-right: 10px;
+      font: 600 14px system-ui;
+    }
+    em {
+      font: 500 13px system-ui;
+      border-radius: 25px;
+      padding: 6px 10px;
+      background: #fff2df;
+      color: #95530a;
+    }
+    .on {
+      background: #dff8ef;
+      color: #087854;
+    }
+    dialog {
+      width: min(460px, 96%);
+      padding: 24px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #101f4166;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    label input:not([type="checkbox"]),
+    label select {
+      width: 100%;
+      margin-top: 4px;
+    }
+    h2 {
+      margin: 0;
+    }
+    small {
+      color: #6a7990;
+    }
+  </style>
+  <header>
+    <nav><b>◈ Дониш</b><span>Идораи донишҷӯён</span></nav>
+  </header>
+  <main>
+    <div class="bar">
+      <div>
+        <h1>Донишҷӯён</h1>
+        <p id="stats"></p>
+      </div>
+      <button class="blue" id="add">＋ Илова кардан</button>
+    </div>
+    <section>
+      <aside>
+        <input
+          type="search"
+          placeholder="Ҷустуҷӯ аз рӯйи ном, шаҳр ё email"
+          id="search"
+        /><select id="filter">
+          <option value="">Ҳама</option>
+          <option value="active">Фаъол</option>
+          <option value="inactive">Ғайрифаъол</option>
+          <option value="missing">Бе email</option></select
+        ><select id="sort">
+          <option value="">Аввал навтарин</option>
+          <option value="name">Насаб (А–Я)</option>
+          <option value="young">Аввал хурдсолон</option>
+          <option value="old">Аввал калонсолон</option>
+        </select>
+      </aside>
+      <div style="overflow: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Донишҷӯ</th>
+              <th>Синну сол</th>
+              <th>Шаҳр</th>
+              <th>Email</th>
+              <th>Ҳолат</th>
+              <th>Амалҳо</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <footer>
+        <button id="prev">← Қаблӣ</button><small id="page"></small
+        ><button id="next">Баъдӣ →</button>
+      </footer>
+    </section>
+  </main>
+  <dialog>
+    <form>
+      <h2></h2>
+      <label>Ном<input name="name" required maxlength="100" /></label
+      ><label>Насаб<input name="surname" required maxlength="100" /></label
+      ><label
+        >Синну сол<input
+          name="age"
+          type="number"
+          min="1"
+          max="120"
+          required /></label
+      ><label>Шаҳр<input name="city" maxlength="100" /></label
+      ><label>Email<input name="email" type="email" maxlength="150" /></label
+      ><label
+        >Ҷинс<select name="gender">
+          <option value="">—</option>
+          <option value="M">Мард</option>
+          <option value="F">Зан</option>
+        </select></label
+      ><label><input type="checkbox" name="is_active" checked /> Фаъол</label>
+      <div class="bar">
+        <button type="button" id="cancel">Бекор</button
+        ><button class="blue">Сабт кардан</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</html>
